@@ -2074,7 +2074,7 @@ textarea:focus-visible {
   gap: 10%;
   align-items: center;
 }
-.memoir-copy h2 {
+.memoir-copy :is(h1, h2) {
   font: 500 clamp(42px, 5vw, 62px)/0.98 var(--serif);
   letter-spacing: -0.025em;
 }
@@ -2211,7 +2211,7 @@ textarea:focus-visible {
     gap: 38px;
     align-items: stretch;
   }
-  .memoir-copy h2 {
+  .memoir-copy :is(h1, h2) {
     font-size: clamp(42px, 12vw, 57px);
   }
   .memoir-opening blockquote {

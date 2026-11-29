@@ -1,17 +1,3 @@
-/* Siri Cahaya bookshelf — books sized and seated to the real shelf artwork.
-
-   How the fit works
-   -----------------
-   • .siri-shelf-stage wraps ONLY the artwork + books, so every % / cqw value
-     below is measured against the artwork, not against the controls under it.
-   • Book sizes use cqw (1cqw = 1% of the stage width), so books scale exactly
-     with the artwork at every screen size.
-   • Spine titles are drawn over widened artwork for readability.
-   • The books' bottom edge is pinned to the shelf board with --floor-bottom.
-     The two artworks (lights on / off) are drawn a few pixels apart, so each
-     state has its own value. If the books look a hair high or low, nudge
-     --floor-bottom (bigger number = books sit higher).
-*/
 .siri-shelf {
   position: relative;
   width: min(100%, 1225px);
@@ -19,21 +5,16 @@
   isolation: isolate;
   color: #4b3528;
 
-  /* ---- tweak these to fine-tune the fit ---- */
-  /* Measured from the 1199 × 1312 artwork (lights on): board back edge y=917,
-     front gold edge y=957, niche walls x=120…1078. Books stand ~65% of the way
-     onto the board (y≈943). Lights off: board y=930…970, walls x=119…1088. */
-  --floor-bottom: 28.1%;      /* lights on:  gap from stage bottom to where the books stand */
-  --cx: 50%;                  /* horizontal centre of the niche */
-  --spine-ratio: 0.22;       /* extra width leaves room for readable titles */
-  --cover-ratio: 0.675;       /* cover width ÷ height (≈1040 × 1537 cover artwork) */
-  --book-gap: 0.7cqw;
-  --sel-h: 54cqw;             /* height of the book when pulled out */
-}
-.siri-shelf[data-lights="off"] { --floor-bottom: 27.1%; --cx: 50.3%; }
 
-/* The page's own .tetralogy-* rules (site.css) were capping the shelf at a few
-   hundred px. These overrides let the shelf fill its whole grid column. */
+  --floor-bottom: 23.4%;
+  --cx: 50%;                  /* horizontal centre of the niche */
+  --spine-ratio: 150 / 3156; /* PDF-derived spine image width / height */
+  --cover-ratio: 0.675;       /* cover width ÷ height (≈1040 × 1537 cover artwork) */
+  --book-gap: 0.2cqw;
+  --sel-h: 65cqw;
+}
+
+
 .siri-package > .tetralogy-covers {
   display: block !important;
   width: 100% !important;
@@ -86,7 +67,7 @@
   position: relative;
   display: block;
   flex: 0 0 auto;
-  height: var(--h, 35cqw);
+  height: 45cqw;
   aspect-ratio: var(--spine-ratio);
   padding: 0;
   border: 0;
@@ -97,40 +78,12 @@
   transition: transform .32s ease;
   outline-offset: 3px;
 }
-/* Slightly different heights so the row looks natural. */
-.siri-book:nth-child(1) { --h: 34cqw; }
-.siri-book:nth-child(2) { --h: 37.5cqw; }
-.siri-book:nth-child(3) { --h: 36cqw; }
-.siri-book:nth-child(4) { --h: 35cqw; }
-
-/* Enlarged tap/click target — the spines are narrow. */
+/* Keep hit areas within each slot; full title buttons are below the shelf. */
 .siri-book::before {
   content: "";
   position: absolute;
-  inset: -2% -0.35cqw;
+  inset: -2% -0.1cqw;
 }
-
-.siri-book::after {
-  content: attr(data-title);
-  position: absolute;
-  inset: 8% 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 1px;
-  background: #27201d;
-  color: #fff8e9;
-  writing-mode: vertical-rl;
-  text-align: center;
-  overflow-wrap: anywhere;
-  font: 600 clamp(9px, 2.5cqw, 15px)/1.1 Georgia, serif;
-  pointer-events: none;
-  transition: opacity .22s ease;
-}
-.siri-book:nth-child(2)::after { background: #101d39; }
-.siri-book:nth-child(3)::after { background: #171514; }
-.siri-book:nth-child(4)::after { background: #e7d2bd; color: #30201a; }
-.siri-book.is-selected::after { opacity: 0; }
 
 .siri-book:hover,
 .siri-book:focus-visible {
@@ -157,7 +110,7 @@
   height: var(--sel-h);
   visibility: hidden;
   opacity: 0;
-  --book-depth: calc(var(--sel-h) * 0.105);
+  --book-depth: calc(var(--sel-h) * 150 / 3156);
   transform: translateX(calc(-50% + var(--pop-x, 0px)));
   transform-style: preserve-3d;
   transition: transform .85s cubic-bezier(.2,.72,.2,1), opacity .25s ease;
@@ -173,12 +126,13 @@
 }
 
 /* Show the spine artwork beneath the readable title. */
-.siri-book-spine-display {
+.tetralogy-covers .siri-book-spine-display {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
   object-fit: fill;
   border: 0 !important;
   border-radius: 1px 2px 1px 1px;
@@ -228,16 +182,28 @@
 }
 
 /* Number sits on the front lip of the board, just under the book. */
-.siri-book-number {
-  position: absolute;
-  left: -1cqw;
-  right: -1cqw;
-  top: calc(100% + .3cqw);
-  text-align: center;
-  color: #9d743b;
-  font: 600 clamp(6px, .8cqw, 9px)/1 "DM Sans", sans-serif;
-  letter-spacing: .2em;
-  pointer-events: none;
+.siri-book-number { display: none; }
+
+.siri-book-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px auto 0;
+}
+.siri-book-list button {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #d7c4a4;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #4b3528;
+  font: 600 14px/1.3 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.siri-book-list button[aria-pressed="true"] {
+  background: #642f31;
+  border-color: #642f31;
+  color: #fff8e9;
 }
 
 /* Controls live below the furniture, not over its lower carved panel. */
@@ -258,7 +224,7 @@
   padding: 8px 12px;
   background: rgba(246, 241, 232, .96);
   color: #67472c;
-  font: 600 10px/1.2 "DM Sans", sans-serif;
+  font: 600 14px/1.2 "DM Sans", sans-serif;
   letter-spacing: .04em;
   cursor: pointer;
 }
@@ -290,7 +256,7 @@
   margin: 8px 0 0;
   text-align: center;
   color: #756756;
-  font: 11px/1.5 "DM Sans", sans-serif;
+  font: 14px/1.5 "DM Sans", sans-serif;
 }
 .siri-shelf-status { min-height: 17px; color: #9a743d; font-style: italic; }
 
@@ -299,12 +265,9 @@
   .siri-package .siri-shelf { max-width: 950px !important; }
 }
 @media (max-width: 480px) {
-  .siri-shelf { --sel-h: 60cqw; --book-gap: 1cqw; }
-  .siri-book::before { inset: -2% -0.5cqw; }
   .siri-shelf-controls { gap: 5px; margin-top: 9px; }
-  .siri-light-toggle, .siri-cover-toggle button { padding: 7px 9px; font-size: 9px; }
-  .siri-shelf-hint, .siri-shelf-status { font-size: 10px; }
+  .siri-light-toggle, .siri-cover-toggle button { padding: 8px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .siri-book, .siri-book::after, .siri-book-3d, .siri-book-spine-display { transition: none; }
+  .siri-book, .siri-book-3d, .siri-book-spine-display { transition: none; }
 }

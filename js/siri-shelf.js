@@ -8,6 +8,7 @@
   const lightButton = shelf.querySelector("[data-light-toggle]");
   const lightLabel = shelf.querySelector("[data-light-label]");
   const books = [...shelf.querySelectorAll("[data-book]")];
+  const choices = [...shelf.querySelectorAll("[data-book-choice]")];
   const sideButtons = [...shelf.querySelectorAll("[data-cover-side]")];
   const status = shelf.querySelector("[data-shelf-status]");
   let selected = null;
@@ -55,6 +56,7 @@
       button.setAttribute("aria-pressed", String(active));
     });
     books.forEach(book => book.classList.toggle("is-back", book === selected && side === "back"));
+    choices.forEach((choice, index) => choice.setAttribute("aria-pressed", String(books[index] === selected)));
     updateStatus();
   }
 
@@ -84,6 +86,8 @@
     });
   });
 
+  choices.forEach((choice, index) => choice.addEventListener("click", () => books[index].click()));
+
   window.addEventListener("resize", centreSelected);
   if (art && !art.complete) art.addEventListener("load", centreSelected);
 
@@ -99,8 +103,8 @@
     const turnOff = shelf.dataset.lights !== "off";
     shelf.dataset.lights = turnOff ? "off" : "on";
     art.src = turnOff
-      ? "../../assets/shelf/ShelfOff.png"
-      : "../../assets/shelf/ShelfOn.png";
+      ? "../../assets/shelf/siri-shelf-v2-off.png"
+      : "../../assets/shelf/siri-shelf-v2-on.png";
     art.alt = turnOff
       ? "Rak hiasan Siri Cahaya dengan tanglung tidak menyala"
       : "Rak hiasan Siri Cahaya dengan dua tanglung bercahaya";
