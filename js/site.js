@@ -116,6 +116,7 @@ function shell() {
       EDE.lang = button.dataset.language;
       localStorage.setItem("emyDahliaLanguage", EDE.lang);
       applyLanguage();
+      bookWhatsAppLinks();
     }),
   );
 }
@@ -146,10 +147,15 @@ function contactForm() {
 function bookWhatsAppLinks() {
   document.querySelectorAll("[data-whatsapp-book]").forEach((link) => {
     const book = link.dataset.whatsappBook;
+    const isEnquiry = link.dataset.whatsappAction === "enquire";
     const message =
-      link.dataset.whatsappAction === "enquire"
-        ? `Hi, I'd like to enquire on ${book}. Thank you.`
-        : `Hi, I'd like to buy ${book}. Thank you.`;
+      EDE.lang === "ms"
+        ? isEnquiry
+          ? `Assalamualaikum, saya hendak bertanya mengenai ${book}`
+          : `Assalamualaikum, saya hendak membeli buku ${book}`
+        : isEnquiry
+          ? `Hi, I'd like to enquire on ${book}. Thank you.`
+          : `Hi, I'd like to buy ${book}. Thank you.`;
     link.href = `https://wa.me/${EDE.phone}?text=${encodeURIComponent(message)}`;
   });
 }
