@@ -143,9 +143,20 @@ function contactForm() {
     );
   });
 }
+function bookWhatsAppLinks() {
+  document.querySelectorAll("[data-whatsapp-book]").forEach((link) => {
+    const book = link.dataset.whatsappBook;
+    const message =
+      link.dataset.whatsappAction === "enquire"
+        ? `Hi, I'd like to enquire on ${book}. Thank you.`
+        : `Hi, I'd like to buy ${book}. Thank you.`;
+    link.href = `https://wa.me/${EDE.phone}?text=${encodeURIComponent(message)}`;
+  });
+}
 document.addEventListener("DOMContentLoaded", () => {
   nav();
   applyLanguage();
   shell();
   contactForm();
+  bookWhatsAppLinks();
 });

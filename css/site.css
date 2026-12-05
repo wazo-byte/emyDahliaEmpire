@@ -403,6 +403,23 @@ h2 {
   font-size: 11px;
   color: #805f26;
 }
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.book-actions .button {
+  flex: 1 1 100px;
+  padding: 0 10px;
+  font-size: 10px;
+}
+.book-actions .button.ghost {
+  color: #805f26;
+}
+.book-actions .button.gold {
+  color: #fff;
+}
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
