@@ -1,5 +1,5 @@
 
-(() => {
+document.addEventListener("DOMContentLoaded", () => {
   const shelf = document.querySelector("[data-siri-shelf]");
   if (!shelf) return;
 
@@ -120,4 +120,6 @@
       updateStatus();
     });
   });
-})();
+  lightLabel.textContent = text[language][shelf.dataset.lights === "off" ? "off" : "on"];
+  updateStatus();
+});

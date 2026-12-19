@@ -9,7 +9,7 @@
     {
       key: "nav.ghostwrite",
       href: "pages/services/dunia-penulisan.html",
-      pages: ["ghostwriting.html"],
+      pages: ["dunia-penulisan.html", "ghostwriting.html", "bimbingan-penulisan.html", "suntingan-semakan.html"],
     },
     {
       key: "nav.about",

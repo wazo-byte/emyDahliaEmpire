@@ -61,6 +61,7 @@ function nav() {
     ["pages/about/jejak-cahaya.html", "Jejak Cahaya", "Trails of Light"],
     ["pages/services/perkhidmatan.html", "Hubungi", "Contact"],
   ];
+  const writingPages = ["dunia-penulisan.html", "ghostwriting.html", "bimbingan-penulisan.html", "suntingan-semakan.html"];
   document.querySelectorAll("header .brand").forEach((brand) => {
     if (!brand.querySelector(".brand-logo")) {
       const logo = document.createElement("img");
@@ -79,7 +80,7 @@ function nav() {
     nav.innerHTML = items
       .map(
         ([href, ms, en]) =>
-          `<a href="${new URL(href, rootUrl).href}"${href.split("/").pop() === page ? ' aria-current="page"' : ""} data-ms="${ms}" data-en="${en}">${EDE.lang === "en" ? en : ms}</a>`,
+          `<a href="${new URL(href, rootUrl).href}"${href.split("/").pop() === page || (href.endsWith("/dunia-penulisan.html") && writingPages.includes(page)) ? ' aria-current="page"' : ""} data-ms="${ms}" data-en="${en}">${EDE.lang === "en" ? en : ms}</a>`,
       )
       .join("");
   });

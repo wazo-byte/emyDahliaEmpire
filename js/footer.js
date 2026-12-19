@@ -20,9 +20,10 @@ async function loadFooter() {
     throw new Error("footer.html must contain a site-footer element.");
   }
 
-  footer.querySelectorAll('a[href="index.html#home"]').forEach((link) => {
-    link.href = new URL("../index.html#home", scriptUrl).href;
-  });
+  const home = footer.querySelector(".footer-brand");
+  if (home) home.href = new URL("../index.html#home", scriptUrl).href;
+  const backTop = footer.querySelector(".back-top");
+  if (backTop) backTop.href = "#";
   const logo = footer.querySelector(".brand-logo");
   if (logo) logo.src = new URL("../assets/logos/logo.jpeg", scriptUrl).href;
 
@@ -32,7 +33,6 @@ async function loadFooter() {
     const year = document.querySelector("#currentYear");
     if (year) year.textContent = String(new Date().getFullYear());
   };
-  updateYear();
   document
     .querySelectorAll("[data-language]")
     .forEach((button) => button.addEventListener("click", updateYear));
@@ -41,6 +41,7 @@ async function loadFooter() {
     window.setLanguage(localStorage.getItem("emyDahliaLanguage") || "ms");
   }
   if (typeof window.applyLanguage === "function") window.applyLanguage();
+  updateYear();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
