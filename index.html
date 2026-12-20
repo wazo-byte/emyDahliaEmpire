@@ -36,6 +36,10 @@
         ]
       }
     </script>
+    <link rel="preload" as="image" href="assets/backgrounds/hero-portrait.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" />
     <link rel="stylesheet" href="css/site.css" />
     <script src="js/site.js" defer></script>
     <script src="js/footer.js" defer></script>
@@ -51,7 +55,14 @@
           />
           <span class="brand-name">EMY DAHLIA <b>EMPIRE</b></span>
         </a>
-        <nav class="site-nav" id="mainNav" data-site-nav></nav>
+        <nav class="site-nav" id="mainNav" aria-label="Navigasi utama" data-site-nav>
+          <a href="./" aria-current="page" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="pages/books/siri-cahaya.html" data-ms="Buku" data-en="Books">Buku</a>
+          <a href="pages/services/dunia-penulisan.html" data-ms="Dunia Penulisan" data-en="World of Writing">Dunia Penulisan</a>
+          <a href="pages/about/kisah-saya.html" data-ms="Kisah Saya" data-en="My Story">Kisah Saya</a>
+          <a href="pages/about/jejak-cahaya.html" data-ms="Jejak Cahaya" data-en="Trails of Light">Jejak Cahaya</a>
+          <a href="pages/services/perkhidmatan.html" data-ms="Hubungi" data-en="Contact">Hubungi</a>
+        </nav>
         <div class="actions">
           <div class="lang">
             <button data-language="ms">BM</button>
@@ -141,7 +152,7 @@
           </div>
           <div class="books">
             <article class="book">
-              <img src="assets/books/buku1.jpeg" alt="Ya Allah, Pilihlah Mereka" />
+              <img src="assets/books/buku1.jpeg" alt="Ya Allah, Pilihlah Mereka" width="810" height="1080" loading="lazy" decoding="async" />
               <h3>Ya Allah, Pilihlah Mereka</h3>
               <p class="book-price"><strong>RM69.00</strong></p>
               <p
@@ -159,7 +170,7 @@
               </div>
             </article>
             <article class="book">
-              <img src="assets/books/buku2.jpeg" alt="Cahaya Sebatang Tongkat" />
+              <img src="assets/books/buku2.jpeg" alt="Cahaya Sebatang Tongkat" width="1024" height="1280" loading="lazy" decoding="async" />
               <h3>Cahaya Sebatang Tongkat</h3>
               <p class="book-price"><strong>RM69.00</strong></p>
               <p
@@ -175,7 +186,7 @@
               </div>
             </article>
             <article class="book">
-              <img src="assets/books/buku3.jpeg" alt="Perban Cahaya" />
+              <img src="assets/books/buku3.jpeg" alt="Perban Cahaya" width="1024" height="1280" loading="lazy" decoding="async" />
               <h3>Perban Cahaya</h3>
               <p class="book-price"><strong>RM69.00</strong></p>
               <p
@@ -191,7 +202,7 @@
               </div>
             </article>
             <article class="book">
-              <img src="assets/books/buku4.jpeg" alt="Mulut, Telinga dan Hati" />
+              <img src="assets/books/buku4.jpeg" alt="Mulut, Telinga dan Hati" width="1024" height="1280" loading="lazy" decoding="async" />
               <h3>Mulut, Telinga dan Hati</h3>
               <p class="book-price"><strong>RM69.00</strong></p>
               <p
@@ -248,6 +259,7 @@
             class="editorial-portrait"
             src="assets/backgrounds/hero_bg.jpeg"
             alt="Writing journey"
+            loading="lazy" decoding="async"
           />
         </div>
       </section>
@@ -258,6 +270,7 @@
             class="author-photo"
             src="assets/profile/kisah.jpeg"
             alt="Emy Dahlia Burhanuddin"
+            width="715" height="1080" loading="lazy" decoding="async"
           />
           <div>
             <p

@@ -21,6 +21,9 @@
     <meta name="twitter:description" content="Inisiatif komuniti yang memperluas manfaat buku melalui Wakaf Sudut Cahaya dan kolaborasi perpustakaan." />
     <meta name="twitter:image" content="https://emydahliaempire.com/assets/backgrounds/jejakCahayaBg.jpeg" />
     <title>Jejak Cahaya | Emy Dahlia Empire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500&amp;display=swap" />
     <link rel="stylesheet" href="../../css/site.css" />
     <script src="../../js/site.js" defer></script>
     <script src="../../js/footer.js" defer></script>
@@ -32,7 +35,14 @@
           <img class="brand-logo" src="../../assets/logos/logo.jpeg" alt="Emy Dahlia Empire" />
           <span class="brand-name">EMY DAHLIA <b>EMPIRE</b></span>
         </a>
-        <nav class="site-nav" id="mainNav" data-site-nav></nav>
+        <nav class="site-nav" id="mainNav" aria-label="Navigasi utama" data-site-nav>
+          <a href="../../" data-ms="Utama" data-en="Home">Utama</a>
+          <a href="../../pages/books/siri-cahaya.html" data-ms="Buku" data-en="Books">Buku</a>
+          <a href="../../pages/services/dunia-penulisan.html" data-ms="Dunia Penulisan" data-en="World of Writing">Dunia Penulisan</a>
+          <a href="../../pages/about/kisah-saya.html" data-ms="Kisah Saya" data-en="My Story">Kisah Saya</a>
+          <a href="../../pages/about/jejak-cahaya.html" aria-current="page" data-ms="Jejak Cahaya" data-en="Trails of Light">Jejak Cahaya</a>
+          <a href="../../pages/services/perkhidmatan.html" data-ms="Hubungi" data-en="Contact">Hubungi</a>
+        </nav>
         <div class="actions">
           <div class="lang">
             <button data-language="ms">BM</button
@@ -81,6 +91,7 @@
               class="hero-image"
               src="../../assets/backgrounds/jejakCahayaBg.jpeg"
               alt="Journey of light, a community initiative by Emy Dahlia Empire"
+              width="852" height="1280" fetchpriority="high"
             />
           </div>
         </div>
@@ -260,6 +271,7 @@
             class="wakaf-example-image"
             src="../../assets/wakaf/wakafContoh.jpeg"
             alt="Wakaf Sudut Cahaya community initiative"
+            width="960" height="1280" loading="lazy" decoding="async"
           />
           <div>
             <p class="overline" data-ms="INISIATIF AMAL JARIAH" data-en="Amal jariah initiative">
@@ -344,6 +356,7 @@
               src="../../assets/libraries/rakContoh.jpeg"
               alt=""
               aria-hidden="true"
+              loading="lazy" decoding="async"
             />
             <div class="library-feature-copy">
               <h2
