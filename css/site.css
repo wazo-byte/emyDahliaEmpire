@@ -951,3 +951,57 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Homepage editorial polish */
+.home-page .site-head .site-nav a {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-page .site-head .site-nav a:hover,
+.home-page .site-head .site-nav a:focus,
+.home-page .site-head .site-nav a[aria-current="page"],
+.home-page .site-head .lang button[aria-pressed="true"] {
+  color: #805f2e;
+}
+.home-page .site-head .site-nav a[aria-current="page"] {
+  border-color: #805f2e;
+}
+.home-page .button,
+.home-page .site-head .button.gold,
+.home-page .book-actions .button {
+  min-height: 48px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-page .overline {
+  color: #805f2e;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-page .hero h1 {
+  font-size: clamp(44px, 5vw, 72px) !important;
+  line-height: 1.08;
+}
+.home-page .hero-script {
+  margin: 20px 0 0;
+  color: #805f2e !important;
+  font: 20px/1.5 var(--serif);
+}
+.home-page .hero-actions {
+  margin-top: 32px;
+}
+.home-page .books {
+  gap: 24px;
+}
+.home-page .book p {
+  margin-bottom: 16px;
+}
+.home-page .book-actions {
+  margin-top: 8px;
+}
+.home-page .quote {
+  font-style: normal;
+}
