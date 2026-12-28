@@ -424,11 +424,35 @@ h2 {
 .book-actions .button.gold {
   color: #fff;
 }
+#books .book-highlights {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 48px;
+  padding: 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#books .book-highlights p {
+  margin: 0;
+}
+#books .book-highlights p:not(.overline) {
+  color: var(--char);
+  font: 500 17px/1.4 var(--serif);
+}
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9%;
   align-items: center;
+}
+.author-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 3rem;
+  text-align: left;
 }
 .split img {
   width: 100%;
@@ -489,6 +513,13 @@ h2 {
   padding: 34px 0;
   color: #806b47;
   font: italic clamp(24px, 3vw, 36px)/1.35 var(--serif);
+}
+.home-quote {
+  text-align: center;
+}
+.home-quote .quote {
+  max-width: 720px;
+  margin: 0 auto 2rem;
 }
 .page-hero {
   padding: 105px 0 80px;
@@ -860,8 +891,26 @@ textarea {
   }
 }
 @media (max-width: 480px) {
-  .site-head .actions > .button.gold {
+  .site-head .brand-name {
     display: none;
+  }
+  .site-head .brand {
+    min-width: 0;
+  }
+  .site-head .actions {
+    gap: 6px;
+  }
+  .site-head .lang {
+    gap: 0;
+  }
+  .site-head .lang button {
+    min-width: 36px;
+  }
+  .site-head .button.gold {
+    padding: 0 9px;
+  }
+  .head-inner {
+    gap: 6px;
   }
 }
 @media (max-width: 380px) {

@@ -60,7 +60,6 @@ function nav() {
     ["pages/about/kisah-saya.html", "Kisah Saya", "My Story"],
     ["pages/about/jejak-cahaya.html", "Jejak Cahaya", "Trails of Light"],
     ["pages/podcast/podcast.html", "Podcast", "Podcast"],
-    ["pages/services/perkhidmatan.html", "Hubungi", "Contact"],
   ];
   const writingPages = ["dunia-penulisan.html", "ghostwriting.html", "bimbingan-penulisan.html", "suntingan-semakan.html"];
   document.querySelectorAll("header .brand").forEach((brand) => {
