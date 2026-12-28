@@ -22,6 +22,11 @@
       pages: ["jejak-cahaya.html", "wakaf.html"],
     },
     {
+      key: "nav.podcast",
+      href: "pages/podcast/podcast.html",
+      pages: ["podcast.html"],
+    },
+    {
       key: "nav.contact",
       href: "pages/services/perkhidmatan.html",
       pages: ["services.html", "perkhidmatan.html"],
@@ -34,6 +39,7 @@
     "nav.ghostwrite": "Dunia Penulisan",
     "nav.about": "Kisah Saya",
     "nav.wakaf": "Jejak Cahaya",
+    "nav.podcast": "Podcast",
     "nav.contact": "Hubungi",
     "nav.enquire": "Tanya Sekarang",
   };

@@ -497,6 +497,15 @@ h2 {
 .page-hero h1 {
   max-width: 790px;
 }
+.podcast-video {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 34px;
+  border: 0;
+  background: var(--char);
+}
 .page-hero p:last-child {
   max-width: 660px;
   font: 19px/1.55 var(--serif);
