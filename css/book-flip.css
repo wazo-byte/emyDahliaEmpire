@@ -1,0 +1,291 @@
+.book-catalogue .details {
+  align-items: center;
+  scroll-margin-top: 100px;
+}
+
+.book-catalogue .book-flip {
+  width: min(100%, 400px);
+  min-width: 0;
+  justify-self: center;
+}
+
+.book-catalogue .book-flip-scene {
+  perspective: 1200px;
+}
+
+.book-catalogue .book-flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.book-catalogue .book-flip.is-flipped .book-flip-card {
+  transform: rotateY(180deg);
+}
+
+.book-catalogue .book-flip-front,
+.book-catalogue .book-flip-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 15px 30px #45391c24;
+}
+
+.book-catalogue .book-flip-front {
+  padding: 0;
+  border: 0;
+  background: #e9e2d6;
+  cursor: pointer;
+}
+
+.book-catalogue .book-flip-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+.book-catalogue .book-flip-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+  left: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: auto;
+  padding: 8px 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #2c2621e8;
+  color: #fffdf9;
+  font: 600 11px/1.2 var(--sans);
+}
+
+.book-catalogue .book-flip-back {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vw, 14px);
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #e2d9cc;
+  background: #faf6f0;
+  color: #2c2621;
+  transform: rotateY(180deg);
+}
+
+.book-catalogue .book-flip-back [data-dashboard-label] {
+  margin: 0;
+  color: #805f2e;
+  font: 700 10px/1.3 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.book-catalogue .book-flip-eyebrow {
+  margin: 0;
+  font: 500 clamp(19px, 3vw, 25px)/1.1 var(--serif);
+}
+
+.book-catalogue .book-flip-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.book-catalogue .book-flip-kpi {
+  padding: clamp(9px, 2vw, 14px);
+  border: 1px solid #e2d9cc;
+  border-radius: 8px;
+  background: #fffdf9;
+}
+
+.book-catalogue .book-flip-kpi strong,
+.book-catalogue .book-flip-kpi span {
+  display: block;
+}
+
+.book-catalogue .book-flip-kpi strong {
+  color: #805f2e;
+  font: 600 clamp(17px, 3vw, 23px)/1.1 var(--serif);
+}
+
+.book-catalogue .book-flip-kpi span {
+  margin-top: 5px;
+  font: 500 10px/1.3 var(--sans);
+}
+
+.book-catalogue .book-flip-purchase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #e2d9cc;
+  border-radius: 999px;
+  background: #fffdf9;
+  font: 500 10px/1.3 var(--sans);
+}
+
+.book-catalogue .book-flip-purchase::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #718b5f;
+  box-shadow: 0 0 0 3px #718b5f26;
+  animation: book-pulse 2s ease-in-out infinite;
+}
+
+@keyframes book-pulse {
+  50% { box-shadow: 0 0 0 6px #718b5f0d; }
+}
+
+.book-catalogue .book-flip-review {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(10px, 2vw, 16px);
+  border: 1px solid #e2d9cc;
+  border-radius: 8px;
+  background: #fffdf9;
+}
+
+.book-catalogue .book-flip-review blockquote {
+  margin: 5px 0 8px;
+  font: italic clamp(13px, 2vw, 16px)/1.4 var(--serif);
+}
+
+.book-catalogue .book-flip-review-label,
+.book-catalogue .book-flip-stars {
+  margin: 0;
+  color: #805f2e;
+  font: 600 10px/1.3 var(--sans);
+}
+
+.book-catalogue .book-flip-stars {
+  margin-top: 5px;
+  letter-spacing: .1em;
+}
+
+.book-catalogue .book-flip-review cite {
+  font: 600 10px/1.3 var(--sans);
+}
+
+.book-catalogue .book-flip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px/1.3 var(--sans);
+}
+
+.book-catalogue .book-flip-footer a {
+  color: #805f2e;
+  text-underline-offset: 3px;
+}
+
+.book-catalogue .book-flip-return {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #665e53;
+  font: inherit;
+  cursor: pointer;
+}
+
+.book-catalogue .book-flip-controls {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 4px;
+  border: 1px solid #e2d9cc;
+  border-radius: 999px;
+  background: #faf6f0;
+}
+
+.book-catalogue .book-flip-controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #665e53;
+  font: 600 11px/1.2 var(--sans);
+  cursor: pointer;
+}
+
+.book-catalogue .book-flip-controls button[aria-pressed="true"] {
+  background: #2c2621;
+  color: #fffdf9;
+}
+
+.book-catalogue .book-flip :focus-visible {
+  outline: 2px solid #805f2e;
+  outline-offset: 3px;
+}
+
+.book-catalogue .book-meta,
+.book-catalogue .book-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.book-catalogue .book-meta span,
+.book-catalogue .book-themes span {
+  padding: 7px 11px;
+  border: 1px solid #e2d9cc;
+  border-radius: 999px;
+  background: #fffdf9;
+  color: #665e53;
+  font: 500 11px/1.2 var(--sans);
+}
+
+.book-catalogue .book-hook {
+  max-width: 35ch;
+  color: #665e53;
+  font: italic 19px/1.5 var(--serif);
+}
+
+.book-catalogue .book-microcopy {
+  margin: 10px 0 0;
+  color: #665e53;
+  font: 12px/1.5 var(--sans);
+}
+
+.book-catalogue .details .book-actions {
+  max-width: 400px;
+  margin-top: 22px;
+}
+
+.book-catalogue .details .book-actions .button.gold {
+  flex: 2 1 170px;
+  min-height: 52px;
+  font-size: 11px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book-catalogue .book-flip:not(.is-flipped) .book-flip-scene:hover .book-flip-card {
+    transform: translateY(-5px) rotateY(-3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-catalogue .book-flip-card { transition: none; }
+  .book-catalogue .book-flip-purchase::before { animation: none; }
+}
+
+@media (max-width: 780px) {
+  .book-catalogue .details { gap: 32px; }
+  .book-catalogue .book-flip { width: min(100%, 360px); }
+}
